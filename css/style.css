@@ -1,0 +1,1255 @@
+/* ==============================
+   SAVOUR COFFEE HOUSE
+   ============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Brand Colors */
+
+:root {
+    --cream: #f7ebdc;
+    --light-cream: #fffbf5;
+    --offwhite: #f5e9dd;
+    --beige: #eed7c1;
+
+    --burgundy: #681c27;
+    --dark-burgundy: #40121c;
+    --gold: #c6a074;
+
+    --light-brown: #91643e;
+    --brown: var(--burgundy);
+    --dark-brown: var(--dark-burgundy);
+
+    --dark-gray: #39251f;
+    --gray-text: #67534a;
+    --white: #ffffff;
+    --border-color: #dfcbb6;
+
+    --shadow: 0 10px 35px rgba(64, 18, 28, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--light-cream);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    direction: ltr;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--burgundy);
+    line-height: 1.2;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   General Elements
+   ============================== */
+
+.primary,
+.label {
+    color: var(--burgundy);
+}
+
+.label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.heading {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.heading span {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.heading h2 {
+    margin: 8px 0 12px;
+    font-size: 36px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.heading p {
+    color: var(--gray-text);
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 2px solid var(--burgundy);
+    border-radius: 6px;
+    background-color: var(--burgundy);
+    color: var(--white);
+    font-weight: bold;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--burgundy);
+    transform: translateY(-3px);
+}
+
+.link {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--burgundy);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.link:hover {
+    color: var(--light-brown);
+}
+
+.center {
+    margin-top: 32px;
+    text-align: center;
+}
+
+
+/* ==============================
+   Header & Navigation
+   ============================== */
+
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--light-cream);
+}
+
+#header .navbar {
+    display: flex;
+    min-height: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 5%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+#header .navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--burgundy);
+}
+
+#header .navbar .logo img {
+    width: 180px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.icon {
+    font-size: 34px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.brand small {
+    margin-top: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#header .navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#header .navbar ul li a {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: var(--burgundy);
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+#header .navbar ul li a:hover,
+#header .navbar ul li a.active {
+    background-color: var(--burgundy);
+    color: var(--white);
+}
+
+
+/* ==============================
+   Home Hero
+   ============================== */
+
+#home {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #fffbf5,
+        #eed7c1
+    );
+}
+
+#home .content {
+    display: grid;
+    min-height: 580px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 45px;
+    padding: 60px 0;
+}
+
+#home .content .text {
+    animation: fadeUp 0.8s ease;
+}
+
+#home .content .text h3 {
+    color: var(--burgundy);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#home .content .text h1 {
+    margin: 18px 0;
+    font-size: clamp(36px, 4vw, 58px);
+    color: var(--burgundy);
+    line-height: 1.15;
+}
+
+#home .content .text p {
+    max-width: 600px;
+    font-size: 17px;
+    color: var(--gray-text);
+}
+
+#home .content .text .btn {
+    margin-top: 28px;
+}
+
+#home .content .text .btn span {
+    margin-left: 8px;
+}
+
+
+/* Floating Coffee Cup */
+
+.coffee-float-scene {
+    position: relative;
+    width: min(100%, 600px);
+    aspect-ratio: 1312 / 1199;
+    margin: 0 auto;
+}
+
+.home-cup,
+.home-saucer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-saucer {
+    z-index: 1;
+}
+
+.home-cup {
+    z-index: 2;
+    animation: floatCoffee 4s ease-in-out infinite;
+}
+
+
+/* ==============================
+   Section Spacing
+   ============================== */
+
+#about,
+#menu,
+#testimonials,
+#contact,
+#values,
+#contact-info,
+#hours {
+    padding: 75px 0;
+}
+
+
+/* ==============================
+   About & Our Story
+   ============================== */
+
+#about {
+    background-color: var(--light-cream);
+}
+
+#about .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 50px;
+}
+
+#about .row > img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+#about .row .info h2 {
+    margin-bottom: 18px;
+    font-size: 35px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+}
+
+#about .row .info > p {
+    margin-bottom: 15px;
+    color: var(--gray-text);
+}
+
+#about .row .info .item {
+    margin: 24px 0;
+    padding-left: 18px;
+    border-left: 4px solid var(--gold);
+}
+
+#about .row .info .item h3 {
+    margin-bottom: 7px;
+    color: var(--burgundy);
+}
+
+
+/* ==============================
+   Inner Pages Banner
+   ============================== */
+
+.banner {
+    padding: 70px 0;
+    background: linear-gradient(
+        125deg,
+        #f7ebdc,
+        #eed7c1
+    );
+    text-align: center;
+}
+
+.banner h1 {
+    margin: 5px 0 12px;
+    font-size: 48px;
+    color: var(--burgundy);
+    text-transform: uppercase;
+}
+
+.banner p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 17px;
+    color: var(--gray-text);
+}
+
+
+/* ==============================
+   Coffee Menu
+   ============================== */
+
+#menu {
+    background-color: var(--offwhite);
+}
+
+#menu .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+#menu .row + .heading {
+    margin-top: 65px;
+}
+
+#menu .row .col {
+    display: grid;
+    gap: 22px;
+}
+
+#menu .row .col .item {
+    display: flex;
+    min-height: 180px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--light-cream);
+    box-shadow: 0 2px 8px rgba(64, 18, 28, 0.06);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#menu .row .col .item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+}
+
+#menu .row .col .item img {
+    width: 110px;
+    height: 125px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+}
+
+#menu .row .col .item:hover img {
+    transform: scale(1.05);
+}
+
+#menu .row .col .item .details {
+    flex: 1;
+    min-width: 0;
+}
+
+#menu .row .col .item .details h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    color: var(--burgundy);
+}
+
+#menu .row .col .item .details p {
+    font-size: 14px;
+    color: var(--gray-text);
+}
+
+#menu .row .col .item .price {
+    min-width: 70px;
+    padding-left: 14px;
+    border-left: 1px solid var(--border-color);
+    text-align: center;
+}
+
+#menu .row .col .item .price p {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--burgundy);
+}
+
+
+/* ==============================
+   Menu Cards Design
+   ============================== */
+
+.menu-page #menu .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.menu-page #menu .row .col {
+    display: contents;
+}
+
+.menu-page #menu .row .col .item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 15px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.menu-page #menu .row .col .item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.menu-page #menu .item .details h3 {
+    font-size: 24px;
+    color: var(--burgundy);
+}
+
+.menu-page #menu .item .details p {
+    font-size: 15px;
+}
+
+.menu-page #menu .row .col .item .price {
+    width: 100%;
+    border: none;
+    padding: 10px 0;
+}
+
+.menu-page #menu .item .price p {
+    font-size: 22px;
+    color: var(--burgundy);
+}
+
+.menu-page .banner {
+    padding: 25px 0;
+}
+
+.menu-page #menu {
+    padding-top: 30px;
+}
+
+
+/* ==============================
+   Home Favorites
+   ============================== */
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: 35px auto 0;
+}
+
+.favorite-card {
+    background: var(--light-cream);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+}
+
+.favorite-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.favorite-card h3 {
+    font-size: 23px;
+    margin: 15px 0 8px;
+    color: var(--burgundy);
+}
+
+.favorite-card p {
+    font-size: 15px;
+}
+
+.favorite-card .primary {
+    display: block;
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   Customer Reviews & Team
+   ============================== */
+
+#testimonials {
+    background-color: var(--light-cream);
+}
+
+#testimonials .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+#testimonials .row .item {
+    padding: 30px 24px;
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--burgundy);
+    border-radius: 10px;
+    background-color: var(--cream);
+    text-align: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#testimonials .row .item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+#testimonials .row .item img {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#testimonials .row .item h3 {
+    margin: 10px 0 12px;
+    color: var(--burgundy);
+}
+
+#testimonials .row .item p {
+    font-size: 15px;
+    color: var(--gray-text);
+}
+
+
+/* ==============================
+   Opening Hours
+   ============================== */
+
+#hours {
+    background-color: var(--beige);
+}
+
+.hours-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hours-box h2 {
+    margin-bottom: 12px;
+    font-size: 36px;
+}
+
+.list {
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--light-cream);
+    box-shadow: var(--shadow);
+}
+
+.list p {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.list strong {
+    color: var(--burgundy);
+}
+
+.list p:last-child {
+    border-bottom: none;
+}
+
+
+/* ==============================
+   Our Values
+   ============================== */
+
+#values {
+    background-color: var(--offwhite);
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 38px;
+}
+
+.value {
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--light-cream);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.value:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.value span {
+    color: var(--light-brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.value h3 {
+    margin: 12px 0 10px;
+    font-size: 23px;
+    color: var(--burgundy);
+}
+
+.value p {
+    color: var(--gray-text);
+}
+
+
+/* ==============================
+   Contact & Reservation
+   ============================== */
+
+#contact {
+    background-color: var(--cream);
+}
+
+#contact .row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 0;
+    margin-top: 38px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--light-cream);
+    box-shadow: var(--shadow);
+}
+
+#contact .map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 650px;
+    border: 0;
+}
+
+#contact .row .booking {
+    padding: 35px;
+    background-color: var(--light-cream);
+}
+
+#contact .row .booking h3 {
+    margin-bottom: 8px;
+    font-size: 28px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+}
+
+#contact .row .booking > p {
+    margin-bottom: 20px;
+    color: var(--gray-text);
+}
+
+#contact .row .booking form label {
+    display: block;
+    margin-top: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--burgundy);
+}
+
+#contact .row .booking form input,
+#contact .row .booking form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--dark-gray);
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#contact .row .booking form input:focus,
+#contact .row .booking form textarea:focus {
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(104, 28, 39, 0.12);
+}
+
+#contact .row .booking form textarea {
+    resize: vertical;
+}
+
+#contact .row .booking form .submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid var(--burgundy);
+    border-radius: 6px;
+    background-color: var(--burgundy);
+    color: var(--white);
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+#contact .row .booking form .submit:hover {
+    background-color: transparent;
+    color: var(--burgundy);
+}
+
+
+/* ==============================
+   Contact Information
+   ============================== */
+
+#contact-info {
+    background-color: var(--light-cream);
+}
+
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.box {
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--cream);
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: transform 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-4px);
+}
+
+.box h3 {
+    margin-bottom: 10px;
+    color: var(--burgundy);
+}
+
+
+/* ==============================
+   Menu Help Section
+   ============================== */
+
+.help {
+    padding: 25px 0;
+    background-color: var(--beige);
+}
+
+.note {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 25px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.note h2 {
+    margin-bottom: 5px;
+    font-size: 24px;
+    color: var(--burgundy);
+}
+
+.note p {
+    font-size: 14px;
+}
+
+.help .btn {
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Footer
+   ============================== */
+
+#footer .top {
+    padding: 30px 0;
+    background: var(--dark-burgundy);
+    color: var(--cream);
+}
+
+#footer .top .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    text-align: center;
+}
+
+#footer .top .row .col h3 {
+    margin-bottom: 16px;
+    color: var(--cream);
+    font-size: 23px;
+}
+
+#footer .top .row .col p {
+    max-width: 430px;
+    margin-bottom: 14px;
+}
+
+#footer .top .col:last-child ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+#footer .top .row .col ul li {
+    margin: 9px 0;
+}
+
+#footer .top .row .col ul li a {
+    color: var(--cream);
+    transition: color 0.3s ease;
+}
+
+#footer .top .row .col ul li a:hover {
+    color: var(--gold);
+}
+
+#footer .copyright {
+    padding: 12px 0;
+    background: var(--dark-burgundy);
+    color: var(--cream);
+    text-align: center;
+}
+
+#footer .copyright p {
+    color: var(--cream);
+    font-size: 14px;
+}
+
+#footer .copyright strong {
+    color: var(--gold);
+}
+
+
+/* ==============================
+   Animations
+   ============================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes floatCoffee {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+/* ==============================
+   Tablet Layout
+   ============================== */
+
+@media (min-width: 769px) and (max-width: 1050px) {
+
+    #menu .row .col .item {
+        flex-wrap: wrap;
+    }
+
+    #menu .row .col .item .price {
+        width: 100%;
+        padding-top: 10px;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .boxes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==============================
+   Responsive Design
+   ============================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    #header .navbar {
+        min-height: auto;
+        flex-direction: column;
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    #header .navbar .logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    #header .navbar ul {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    #header .navbar ul li a {
+        padding: 7px 9px;
+        font-size: 14px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    #home .content {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0;
+        text-align: center;
+    }
+
+    #home .content .text h3 {
+        font-size: 20px;
+    }
+
+    #home .content .text h1 {
+        font-size: 36px;
+    }
+
+    #home .content .text p {
+        font-size: 16px;
+        margin: 0 auto;
+    }
+
+    #home .content img {
+        max-width: 420px;
+    }
+
+    .coffee-float-scene {
+        max-width: 420px;
+    }
+
+    .heading h2,
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .banner {
+        padding: 50px 0;
+    }
+
+    #about,
+    #menu,
+    #testimonials,
+    #contact,
+    #values,
+    #contact-info,
+    #hours {
+        padding: 50px 0;
+    }
+
+    #about .row,
+    #menu .row,
+    #testimonials .row,
+    .hours-box,
+    .values,
+    #contact .row,
+    .boxes,
+    .note,
+    #footer .top .row {
+        grid-template-columns: 1fr;
+    }
+
+    #about .row {
+        gap: 30px;
+    }
+
+    #about .row .info h2 {
+        font-size: 28px;
+    }
+
+    #menu .row {
+        gap: 22px;
+    }
+
+    #menu .row + .heading {
+        margin-top: 45px;
+    }
+
+    #menu .row .col .item {
+        min-height: auto;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #menu .row .col .item img {
+        width: 160px;
+        height: 160px;
+    }
+
+    #menu .row .col .item .price {
+        width: 100%;
+        padding-top: 12px;
+        padding-left: 0;
+        border-top: 1px solid var(--border-color);
+        border-left: none;
+    }
+
+    #testimonials .row {
+        gap: 22px;
+    }
+
+    .list p {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    #contact .map iframe {
+        min-height: 320px;
+    }
+
+    #contact .row .booking {
+        padding: 25px 18px;
+    }
+
+    .boxes {
+        gap: 15px;
+    }
+
+    .note {
+        text-align: center;
+    }
+
+    .note .btn {
+        justify-self: center;
+    }
+
+    .menu-page #menu .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+
+}
+
+
+/* ==============================
+   Small Phones
+   ============================== */
+
+@media (max-width: 480px) {
+
+    .menu-page #menu .row {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==============================
+   Reduced Motion
+   ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
